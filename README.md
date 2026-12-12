@@ -36,7 +36,7 @@ Import the minified ESM bundle directly from a CDN:
 
 ```html
 <script type="module">
-    import { clamp, randomInt } from 'https://cdn.jsdelivr.net/npm/@fr0st/core@latest/dist/frost-core.esm.min.js';
+    import { clamp, randomInt } from 'https://cdn.jsdelivr.net/npm/@fr0st/core@4/dist/frost-core.esm.min.js';
 
     console.log(clamp(randomInt(10), 0, 9));
 </script>
@@ -49,7 +49,7 @@ Load the bundle from your own copy or a CDN:
 ```html
 <script src="/path/to/dist/frost-core.min.js"></script>
 <!-- or -->
-<script src="https://cdn.jsdelivr.net/npm/@fr0st/core@latest/dist/frost-core.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@fr0st/core@4/dist/frost-core.min.js"></script>
 <script>
     const { clamp, randomInt } = globalThis._;
     console.log(clamp(randomInt(10), 0, 9));
