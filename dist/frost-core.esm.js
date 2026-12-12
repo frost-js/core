@@ -1,4 +1,4 @@
-//#region src/dom.js
+// src/dom.js
 /**
 * DOM methods
 */
@@ -21,8 +21,7 @@ var getDomProperty = (node, property) => {
 	return prototype && "nodeType" in prototype ? Reflect.get(prototype, property, node) : node[property];
 };
 
-//#endregion
-//#region src/testing.js
+// src/testing.js
 /**
 * Testing methods
 */
@@ -165,8 +164,7 @@ var isUndefined = (value) => value === void 0;
 */
 var isWindow = (value) => Boolean(value) && Boolean(value.document) && getDomProperty(value.document, "defaultView") === value;
 
-//#endregion
-//#region src/math.js
+// src/math.js
 /**
 * Math methods
 */
@@ -271,8 +269,7 @@ var toStep = (value, step = .01) => {
 	return Number(result.toFixed(precision));
 };
 
-//#endregion
-//#region src/array.js
+// src/array.js
 /**
 * Array methods
 */
@@ -359,8 +356,7 @@ var wrap = (value) => {
 	return isArrayLike(value) ? merge([], value) : [value];
 };
 
-//#endregion
-//#region src/function.js
+// src/function.js
 /**
 * Function methods
 */
@@ -624,8 +620,7 @@ var times = (callback, amount) => {
 	while (amount-- > 0) if (callback() === false) break;
 };
 
-//#endregion
-//#region src/object.js
+// src/object.js
 /**
 * Object methods
 */
@@ -795,8 +790,7 @@ var pluckDot = (objects, key, defaultValue) => objects.map((pointer) => getDot(p
 */
 var setDot = (object, key, value, { overwrite = true } = {}) => setDotSegments(object, key.split("."), value, overwrite);
 
-//#endregion
-//#region src/string.js
+// src/string.js
 var escapeChars = {
 	"&": "&amp;",
 	"<": "&lt;",
@@ -891,6 +885,5 @@ var snakeCase = (string) => _splitString(string).join("_");
 */
 var unescape = (string) => string.replace(/&(amp|lt|gt|quot|apos);/g, (_, code) => unescapeChars[code]);
 
-//#endregion
 export { animation, callDomMethod, camelCase, capitalize, clamp, clampPercent, compose, curry, debounce, diff, dist, escape, escapeRegExp, evaluate, extend, flatten, forgetDot, getDomProperty, getDot, hasDot, humanize, intersect, inverseLerp, isArray, isArrayLike, isBoolean, isDocument, isElement, isFragment, isFunction, isNaN, isNode, isNull, isNumeric, isObject, isPlainObject, isShadow, isString, isText, isUndefined, isWindow, kebabCase, len, lerp, map, merge, once, partial, pascalCase, pipe, pluckDot, random, randomInt, randomString, randomValue, range, setDot, snakeCase, throttle, times, toStep, unescape, unique, wrap };
 //# sourceMappingURL=frost-core.esm.js.map

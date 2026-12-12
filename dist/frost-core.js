@@ -4,7 +4,7 @@
   (global = typeof globalThis !== 'undefined' ? globalThis : global || self, factory((global._ = {})));
 })(this, function(exports) {
 Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' });
-//#region src/dom.js
+// src/dom.js
 /**
 	* DOM methods
 	*/
@@ -27,8 +27,7 @@ Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' });
 		return prototype && "nodeType" in prototype ? Reflect.get(prototype, property, node) : node[property];
 	};
 
-//#endregion
-//#region src/testing.js
+// src/testing.js
 /**
 	* Testing methods
 	*/
@@ -171,8 +170,7 @@ Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' });
 	*/
 	var isWindow = (value) => Boolean(value) && Boolean(value.document) && getDomProperty(value.document, "defaultView") === value;
 
-//#endregion
-//#region src/math.js
+// src/math.js
 /**
 	* Math methods
 	*/
@@ -277,8 +275,7 @@ Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' });
 		return Number(result.toFixed(precision));
 	};
 
-//#endregion
-//#region src/array.js
+// src/array.js
 /**
 	* Array methods
 	*/
@@ -365,8 +362,7 @@ Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' });
 		return isArrayLike(value) ? merge([], value) : [value];
 	};
 
-//#endregion
-//#region src/function.js
+// src/function.js
 /**
 	* Function methods
 	*/
@@ -630,8 +626,7 @@ Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' });
 		while (amount-- > 0) if (callback() === false) break;
 	};
 
-//#endregion
-//#region src/object.js
+// src/object.js
 /**
 	* Object methods
 	*/
@@ -801,8 +796,7 @@ Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' });
 	*/
 	var setDot = (object, key, value, { overwrite = true } = {}) => setDotSegments(object, key.split("."), value, overwrite);
 
-//#endregion
-//#region src/string.js
+// src/string.js
 	var escapeChars = {
 		"&": "&amp;",
 		"<": "&lt;",
@@ -897,7 +891,6 @@ Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' });
 	*/
 	var unescape = (string) => string.replace(/&(amp|lt|gt|quot|apos);/g, (_, code) => unescapeChars[code]);
 
-//#endregion
 exports.animation = animation;
 exports.callDomMethod = callDomMethod;
 exports.camelCase = camelCase;
