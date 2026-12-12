@@ -625,13 +625,6 @@ var times = (callback, amount) => {
 * Object methods
 */
 /**
-* Checks whether an object has an own property.
-* @param {object} object The input object.
-* @param {string} key The key to check.
-* @returns {boolean} Whether the property belongs to the object itself.
-*/
-var hasOwn = (object, key) => Object.prototype.hasOwnProperty.call(object, key);
-/**
 * Assigns an own property, creating new properties without invoking inherited setters.
 * @param {object} object The object to modify.
 * @param {string} key The key to assign.
@@ -650,6 +643,13 @@ var assignOwn = (object, key, value) => {
 		writable: true
 	});
 };
+/**
+* Checks whether an object has an own property.
+* @param {object} object The input object.
+* @param {string} key The key to check.
+* @returns {boolean} Whether the property belongs to the object itself.
+*/
+var hasOwn = (object, key) => Object.prototype.hasOwnProperty.call(object, key);
 /**
 * Sets a value using path segments, including wildcards.
 * @param {object} object The object to modify.
