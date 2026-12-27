@@ -24,6 +24,19 @@ describe('DOM', () => {
             assert.strictEqual(callDomMethod(node, 'matches', 'form', true), expected);
         });
 
+        it('calls a symbol method even when the function shadows apply', () => {
+            const key = Symbol('read');
+            const object = {
+                value: 3,
+                [key]() {
+                    return this.value;
+                },
+            };
+            object[key].apply = () => null;
+
+            assert.strictEqual(callDomMethod(object, key), 3);
+        });
+
         it.each([
             ['ordinary object', Object.prototype],
             ['null-prototype object', null],
