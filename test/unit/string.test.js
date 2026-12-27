@@ -1,10 +1,15 @@
 import assert from 'node:assert/strict';
 import { afterEach, describe, it, vi } from 'vitest';
-import { camelCase, capitalize, escape, escapeRegExp, humanize, kebabCase, pascalCase, randomString, snakeCase, unescape } from '../../src/index.js';
+import { camelCase, capitalize, escape, escapeRegExp, humanize, kebabCase, normalizeText, pascalCase, randomString, snakeCase, unescape } from '../../src/index.js';
 
 describe('String', () => {
     afterEach(() => {
         vi.restoreAllMocks();
+    });
+
+    it('normalizes composed and decomposed accents and numeric search keys', () => {
+        assert.equal(normalizeText('CAFÉ'), normalizeText('cafe\u0301'));
+        assert.equal(normalizeText(123), '123');
     });
 
     describe('#camelCase', () => {

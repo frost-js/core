@@ -1,10 +1,16 @@
 import assert from 'node:assert/strict';
 import { afterEach, describe, it, vi } from 'vitest';
-import { clamp, clampPercent, dist, inverseLerp, lerp, map, random, randomInt, toStep } from '../../src/index.js';
+import { clamp, clampPercent, dist, getDecimalPlaces, inverseLerp, lerp, map, random, randomInt, toStep } from '../../src/index.js';
 
 describe('Math', () => {
     afterEach(() => {
         vi.restoreAllMocks();
+    });
+
+    it('counts decimal places including exponent notation', () => {
+        assert.equal(getDecimalPlaces(3), 0);
+        assert.equal(getDecimalPlaces(-1.25e-8), 10);
+        assert.equal(getDecimalPlaces(0.125), 3);
     });
 
     describe('#clamp', () => {

@@ -168,6 +168,7 @@ throttled();
 - `map(value, fromMin, fromMax, toMin, toMax)`: remap a value from one range to another
 - `random(a, b)`: random floating-point value
 - `randomInt(a, b)`: random integer, throwing when the bounds contain no integer
+- `getDecimalPlaces(value)` counts decimal places, including exponent notation.
 - `toStep(value, step)`: round a number to a step size
 
 ```js
@@ -214,6 +215,7 @@ getDot(obj, 'user..name'); // 'Ada' (the middle key is an empty string)
 
 ### Strings
 
+- `normalizeText(value)` lowercases search text and removes combining accents.
 - `camelCase(string)`: convert text to `camelCase`
 - `capitalize(string)`: upper-case the first character and lower-case the rest
 - `escape(string)`: escape HTML entities

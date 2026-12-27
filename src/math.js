@@ -9,7 +9,7 @@ import { isNull } from './testing.js';
  * @param {number} value The input number.
  * @returns {number} The decimal precision.
  */
-const getDecimalPlaces = (value) => {
+export const getDecimalPlaces = (value) => {
     const [coefficient, exponent = 0] = `${value}`.toLowerCase().split('e');
     const decimals = (coefficient.split('.')[1] || '').length;
     return Math.max(0, decimals - Number(exponent));

@@ -855,6 +855,12 @@ var humanize = (string) => capitalize(_splitString(string).join(" "));
 */
 var kebabCase = (string) => _splitString(string).join("-");
 /**
+* Folds case and combining accents for text matching.
+* @param {string|number} value The input value.
+* @returns {string} The normalized search key.
+*/
+var normalizeText = (value) => String(value).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+/**
 * Converts a string to PascalCase.
 * @param {string} string The input string.
 * @returns {string} The PascalCased string.
@@ -885,5 +891,5 @@ var snakeCase = (string) => _splitString(string).join("_");
 */
 var unescape = (string) => string.replace(/&(amp|lt|gt|quot|apos);/g, (_, code) => unescapeChars[code]);
 
-export { animation, callDomMethod, camelCase, capitalize, clamp, clampPercent, compose, curry, debounce, diff, dist, escape, escapeRegExp, evaluate, extend, flatten, forgetDot, getDomProperty, getDot, hasDot, humanize, intersect, inverseLerp, isArray, isArrayLike, isBoolean, isDocument, isElement, isFragment, isFunction, isNaN, isNode, isNull, isNumeric, isObject, isPlainObject, isShadow, isString, isText, isUndefined, isWindow, kebabCase, len, lerp, map, merge, once, partial, pascalCase, pipe, pluckDot, random, randomInt, randomString, randomValue, range, setDot, snakeCase, throttle, times, toStep, unescape, unique, wrap };
+export { animation, callDomMethod, camelCase, capitalize, clamp, clampPercent, compose, curry, debounce, diff, dist, escape, escapeRegExp, evaluate, extend, flatten, forgetDot, getDecimalPlaces, getDomProperty, getDot, hasDot, humanize, intersect, inverseLerp, isArray, isArrayLike, isBoolean, isDocument, isElement, isFragment, isFunction, isNaN, isNode, isNull, isNumeric, isObject, isPlainObject, isShadow, isString, isText, isUndefined, isWindow, kebabCase, len, lerp, map, merge, normalizeText, once, partial, pascalCase, pipe, pluckDot, random, randomInt, randomString, randomValue, range, setDot, snakeCase, throttle, times, toStep, unescape, unique, wrap };
 //# sourceMappingURL=frost-core.esm.js.map

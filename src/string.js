@@ -112,6 +112,17 @@ export const kebabCase = (string) =>
         .join('-');
 
 /**
+ * Folds case and combining accents for text matching.
+ * @param {string|number} value The input value.
+ * @returns {string} The normalized search key.
+ */
+export const normalizeText = (value) =>
+    String(value)
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase();
+
+/**
  * Converts a string to PascalCase.
  * @param {string} string The input string.
  * @returns {string} The PascalCased string.
