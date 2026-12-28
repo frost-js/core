@@ -84,8 +84,6 @@ console.log(clamp(14, 0, 10)); // 10
 save();
 ```
 
-TypeScript note: Frost Core is written in JavaScript and uses JSDoc types, which most editors surface as IntelliSense.
-
 ## API
 
 All utilities are exported from `@fr0st/core` as named ESM exports.
@@ -121,7 +119,7 @@ merge(out, [2, 3]);
 - `getDomProperty(node, property)`: read a DOM prototype property while bypassing named elements that shadow it
 - `callDomMethod(node, method, ...args)`: call a DOM prototype method with the node as its receiver
 
-These helpers use prototype lookup when the prototype chain contains `nodeType`, bypassing own properties even when the prototype lookup returns `undefined`. Other values use ordinary property access, including plain document stand-ins and null-prototype objects. No browser globals or DOM constructors are required.
+For example, if a form contains an input named `submit`, `callDomMethod(form, 'submit')` still calls the form’s native method. Both helpers ignore a DOM node’s own properties, even when the prototype has no matching property. Plain objects use normal property access. Neither helper requires browser globals.
 
 ### Functions
 
@@ -240,7 +238,7 @@ escape('<div class="x">'); // '&lt;div class=&quot;x&quot;&gt;'
 randomString(8); // e.g. 'aZ02kLmP'
 ```
 
-### Testing
+### Type checks
 
 - `isArray(value)`
 - `isArrayLike(value)`
@@ -293,17 +291,9 @@ isPlainObject({}); // true
 
 ## Development
 
-Install dependencies with `npm ci`.
+From a source checkout, run `npm ci` and `npm run build` to rebuild the bundles.
 
-```bash
-npm test
-npm run lint
-npm run build
-```
-
-`npm test` runs the Vitest suite against the source files.
-
-`npm run test:coverage` runs the suite and writes coverage reports to `coverage/`.
+See [Contributing](./CONTRIBUTING.md) for linting and test instructions.
 
 ## License
 
